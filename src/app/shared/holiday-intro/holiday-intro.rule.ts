@@ -6,14 +6,11 @@ export function enSaison(visite: { now: Date; mouvementReduit: boolean }): boole
   return !visite.mouvementReduit && visite.now < FIN_DES_FETES;
 }
 
-/** S'ouvre-t-elle toute seule ? À l'arrivée sur l'accueil, une fois par visite ; `?fetes` la rejoue. */
+/** S'ouvre-t-elle toute seule ? À chaque chargement de l'accueil, actualisation comprise. */
 export function ouvrirALArrivee(visite: {
   path: string;
-  search: string;
   now: Date;
-  dejaVue: boolean;
   mouvementReduit: boolean;
 }): boolean {
-  if (visite.path !== '/' || !enSaison(visite)) return false;
-  return !visite.dejaVue || new URLSearchParams(visite.search).has('fetes');
+  return visite.path === '/' && enSaison(visite);
 }

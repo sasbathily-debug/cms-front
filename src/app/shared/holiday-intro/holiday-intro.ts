@@ -12,7 +12,6 @@ import { enSaison, ouvrirALArrivee } from './holiday-intro.rule';
 import { LUMIERES, ROND, mesurerDecor, ouverture } from './holiday-intro.scene';
 import type { HatScene } from './hat-scene';
 
-const VUE = 'intro-fetes-vue';
 /** Défilement, en pixels, pour traverser toute l'ouverture. */
 const COURSE = 700;
 /** Passé ce point, on finit le mouvement tout seul. */
@@ -40,9 +39,7 @@ export class HolidayIntro {
   protected readonly visible = signal(
     ouvrirALArrivee({
       path: window.location.pathname,
-      search: window.location.search,
       now: new Date(),
-      dejaVue: sessionStorage.getItem(VUE) !== null,
       mouvementReduit: this.mouvementReduit,
     }),
   );
@@ -86,7 +83,6 @@ export class HolidayIntro {
     const voile = this.voile()?.nativeElement;
     if (!this.visible() || !voile) return;
     const tour = ++this.tour;
-    sessionStorage.setItem(VUE, '1');
     // Rappelée depuis le site, elle part grande ouverte et se referme avec le geste.
     this.peindre(this.avancement);
     // Sur le cadre entier (et pas sur le voile percé) : au-dessus du trou aussi, la page dessous ne bouge pas.
