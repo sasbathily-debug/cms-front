@@ -9,9 +9,10 @@ import { ChatWidget } from './shared/chat-widget/chat-widget';
 import { CookieBanner } from './shared/cookie-banner/cookie-banner';
 import { UpdateToast } from './shared/update-toast/update-toast';
 import { PwaUpdate } from './core/pwa-update';
+import { HolidayIntro } from './shared/holiday-intro/holiday-intro';
 
 @Component({
-  imports: [RouterOutlet, ChatWidget, CookieBanner, UpdateToast],
+  imports: [RouterOutlet, ChatWidget, CookieBanner, UpdateToast, HolidayIntro],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

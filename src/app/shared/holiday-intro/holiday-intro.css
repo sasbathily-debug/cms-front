@@ -1,0 +1,70 @@
+@font-face {
+  font-family: 'Fetes';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fetes/scene/serif.woff2') format('woff2');
+}
+.voile {
+  touch-action: none;
+}
+.titre {
+  font-family: 'Fetes', 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 500;
+  text-shadow: 0 2px 26px rgb(14 6 2 / 0.7);
+}
+.ombre {
+  background:
+    radial-gradient(64% 50% at 50% 58%, rgb(14 7 3 / 0), rgb(14 7 3 / 0.4) 100%),
+    linear-gradient(180deg, rgb(14 7 3 / 0.66), rgb(14 7 3 / 0) 32%);
+}
+.lumiere {
+  position: absolute;
+  border-radius: 50%;
+  translate: -50% -50%;
+  mix-blend-mode: screen;
+  animation: scintille ease-in-out infinite;
+}
+.anneau {
+  position: fixed;
+  translate: -50% -50%;
+  border: 1.5px solid rgb(255 255 255 / 0.85);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+.anneau::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: var(--point, 1);
+  animation: invite 1.8s ease-in-out infinite;
+}
+.anneau:focus-visible {
+  outline: 2px solid rgb(255 255 255 / 0.6);
+  outline-offset: 5px;
+}
+@keyframes invite {
+  0%,
+  100% {
+    transform: translateY(-5px);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+@keyframes scintille {
+  0%,
+  100% {
+    opacity: 0.16;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}

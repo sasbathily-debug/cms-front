@@ -1,0 +1,91 @@
+@if (visible()) {
+  <div
+    #cadre
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="fetes-titre"
+    tabindex="-1"
+    class="voile fixed inset-0 z-[100] text-white outline-none"
+    (touchstart)="toucher($event)"
+    (touchmove)="glisser($event)"
+  >
+    <div #voile class="absolute inset-0 overflow-hidden bg-[#1c0f08]">
+      <div #decor class="absolute inset-0 origin-[50%_65%] will-change-transform">
+        <img
+          src="/fetes/scene/decor.webp"
+          alt=""
+          class="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-[50%_70%]"
+          draggable="false"
+        />
+        <div class="ombre pointer-events-none absolute inset-0" aria-hidden="true"></div>
+        <div
+          class="pointer-events-none absolute"
+          aria-hidden="true"
+          [style.left.px]="photo().left"
+          [style.top.px]="photo().top"
+          [style.width.px]="photo().width"
+          [style.height.px]="photo().height"
+        >
+          @for (l of lumieres; track $index) {
+            <i
+              class="lumiere"
+              [style.left.%]="l.x"
+              [style.top.%]="l.y"
+              [style.width]="l.taille"
+              [style.height]="l.taille"
+              [style.background]="'radial-gradient(closest-side, ' + l.couleur + ', transparent)'"
+              [style.animation-duration]="l.duree"
+              [style.animation-delay]="l.retard"
+            ></i>
+          }
+        </div>
+        <div #bloc class="absolute inset-0">
+          <canvas
+            #toile
+            class="pointer-events-none absolute inset-0 block h-full w-full"
+            role="img"
+            aria-label="Le logo du cabinet coiffé d'un chapeau de fête, sous la neige"
+          ></canvas>
+          <button
+            #logo
+            type="button"
+            class="absolute cursor-pointer border-0 bg-transparent p-0"
+            aria-label="Lancer le chapeau en l'air"
+            (click)="lancerLeChapeau()"
+            (pointerenter)="pencher($event)"
+          ></button>
+        </div>
+      </div>
+      <div
+        #texte
+        class="pointer-events-none absolute inset-x-0 top-[6%] flex flex-col items-center gap-3 px-5 text-center"
+      >
+        <p
+          class="m-0 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#f0c878] sm:text-xs"
+        >
+          Cabinet du Dr Aïssatou Mamadou Fall
+        </p>
+        <h2 id="fetes-titre" class="titre m-0 text-[clamp(38px,7vw,84px)] leading-none">
+          Bonne année 2027
+        </h2>
+      </div>
+    </div>
+    <p
+      #indice
+      class="pointer-events-none absolute inset-x-0 bottom-[22px] m-0 text-center text-[13px] font-medium text-white/85"
+    >
+      Faites défiler pour entrer
+    </p>
+    <button
+      #anneau
+      type="button"
+      class="anneau"
+      aria-label="Entrer sur le site"
+      [style.left]="'50%'"
+      [style.top]="'calc(100% - ' + rond.bas + 'px)'"
+      [style.width.px]="rond.rayon * 2"
+      [style.height.px]="rond.rayon * 2"
+      (click)="entrer()"
+    ></button>
+  </div>
+}
